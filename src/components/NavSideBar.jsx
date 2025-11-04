@@ -1,19 +1,27 @@
 import { useState } from 'react';
 import { TbUserFilled, TbHomeFilled, TbBriefcaseFilled } from 'react-icons/tb'
 import { Stack, UnstyledButton } from '@mantine/core';
+import { NavLink } from 'react-router-dom';
 import styles from '../styles/NavSideBar.module.css';
 
 const icons = [
-    { icon: TbHomeFilled, label: 'Home' },
-    { icon: TbBriefcaseFilled, label: 'Matter' },
-
+    { icon: TbHomeFilled, label: 'Home', path: '/' },
+    { icon: TbBriefcaseFilled, label: 'Matter', path: '/matters' },
 ];
 
-function SideBar({ icon: Icon, label, onClick, isActive }) {
+function SideBar({ icon: Icon, label, onClick, isActive, path }) {
     return (
-        <UnstyledButton onClick={onClick} data-active={isActive || undefined} className={styles.link}>
-            <Icon size={20} stroke={1.5} />
-        </UnstyledButton>
+        <NavLink to={path}>
+            {({ isActive }) => (
+                <UnstyledButton 
+                    onClick={onClick} 
+                    className={styles.link}
+                    data-active={isActive || undefined}
+                >
+                    <Icon size={20} stroke={1.5} />
+                </UnstyledButton>
+            )}
+        </NavLink>
     );
 }
 
@@ -24,7 +32,10 @@ export default function NavSideBar() {
             key={item.label}
             icon={item.icon}
             label={item.label}
-            onClick={() => setActive(item.label)}
+            path={item.path}
+            onClick={() => 
+                setActive(item.label)
+            }
             isActive={item.label === active}
         />
     ));
@@ -32,16 +43,16 @@ export default function NavSideBar() {
     return (
         <nav className={styles.navbar}>
             <div className={styles.navbarMain}>
-                <Stack width="100%">
+                <Stack>
                     {items}
                 </Stack>
             </div>
 
             <div className={styles.navbarFooter}>
-                <Stack justify="center">
+                <Stack>
                     <SideBar
-                        icon={TbUserFilled} 
-                        label="Profile" 
+                        icon={TbUserFilled}
+                        label='Profile'
                     />
                 </Stack>
             </div>

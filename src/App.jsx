@@ -1,12 +1,19 @@
-import './App.css'
 import NavSideBar from './components/NavSideBar'
-import { MantineProvider } from '@mantine/core'
+import { Routes, Route } from 'react-router-dom'
+import './App.css'
+import routes from './route'
 
 function App() {
   return (
-      <div className="app-layout">
-        <NavSideBar />
-      </div>
+    <>
+      <NavSideBar />
+      <Routes>
+        {routes.map((route) => <Route
+            path={route.path}
+            element={route.component}
+        />)}
+      </Routes>
+    </>
   )
 }
 
